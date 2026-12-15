@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语学习笔记本</title>
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --ink:#1f2937;
+    --ink-2:#4b5563;
+    --ink-3:#8b95a5;
+    --line:#e6eaf2;
+    --brand:#3b6ef6;
+    --brand-soft:#eaf0ff;
+    --green:#16a34a;
+    --green-soft:#e8f7ee;
+    --amber:#d97706;
+    --amber-soft:#fdf3e3;
+    --red:#dc2626;
+    --red-soft:#fdeaea;
+    --purple:#7c3aed;
+    --purple-soft:#f1ebff;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    font-size:14px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;font-size:inherit;cursor:pointer;}
+  input,select,textarea{font-family:inherit;font-size:inherit;color:var(--ink);}
+
+  /* ---------- 布局 ---------- */
+  .app{display:flex;min-height:100vh;}
+  .sidebar{
+    width:236px;flex:0 0 236px;
+    background:#fff;
+    border-right:1px solid var(--line);
+    padding:22px 16px;
+    position:sticky;top:0;height:100vh;
+    display:flex;flex-direction:column;
+    gap:6px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;}
+  .brand-logo{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,#3b6ef6,#7c3aed);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:16px;letter-spacing:.5px;
+  }
+  .brand-name{font-weight:700;font-size:15px;letter-spacing:.2px;}
+  .brand-sub{font-size:11px;color:var(--ink-3);}
+  .nav-item{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 12px;border-radius:10px;
+    color:var(--ink-2);font-weight:500;
+    transition:background .15s,color .15s;
+    border:none;background:transparent;width:100%;text-align:left;
+  }
+  .nav-item:hover{background:#f2f5fc;color:var(--ink);}
+  .nav-item.active{background:var(--brand-soft);color:var(--brand);font-weight:600;}
+  .nav-ico{width:18px;text-align:center;font-size:15px;}
+  .nav-badge{
+    margin-left:auto;background:var(--red);color:#fff;
+    font-size:11px;font-weight:700;border-radius:999px;
+    padding:1px 7px;min-width:20px;text-align:center;
+  }
+  .nav-badge.zero{display:none;}
+  .sidebar-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);}
+  .sidebar-foot .hint{font-size:11px;color:var(--ink-3);padding:0 8px 8px;line-height:1.5;}
+
+  .main{flex:1;min-width:0;padding:26px 32px 60px;}
+  .container{max-width:1200px;margin:0 auto;}
+
+  /* ---------- 通用组件 ---------- */
+  .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap;}
+  .page-title{font-size:22px;font-weight:700;margin:0;letter-spacing:.2px;}
+  .page-desc{font-size:13px;color:var(--ink-3);margin-top:4px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:18px 20px;
+  }
+  .card + .card{margin-top:16px;}
+  .card-title{font-size:15px;font-weight:700;margin:0 0 14px;display:flex;align-items:center;gap:8px;}
+  .card-title .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);}
+  .grid{display:grid;gap:16px;}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:1100px){.grid-4{grid-template-columns:repeat(2,1fr);}}
+
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;box-shadow:var(--shadow);
+  }
+  .stat-label{font-size:12px;color:var(--ink-3);font-weight:500;}
+  .stat-value{font-size:26px;font-weight:700;margin-top:4px;letter-spacing:.5px;}
+  .stat-value.blue{color:var(--brand);}
+  .stat-value.green{color:var(--green);}
+  .stat-value.amber{color:var(--amber);}
+  .stat-value.purple{color:var(--purple);}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:8px 14px;border-radius:9px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-2);font-weight:500;
+    transition:all .15s;white-space:nowrap;
+  }
+  .btn:hover{background:#f7f9fd;border-color:#d5dcea;color:var(--ink);}
+  .btn-primary{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .btn-primary:hover{background:#2f5fe0;border-color:#2f5fe0;color:#fff;}
+  .btn-green{background:var(--green);border-color:var(--green);color:#fff;}
+  .btn-green:hover{background:#128a3e;border-color:#128a3e;color:#fff;}
+  .btn-danger{background:#fff;border-color:#f3c9c9;color:var(--red);}
+  .btn-danger:hover{background:var(--red-soft);border-color:#eab5b5;color:var(--red);}
+  .btn-sm{padding:5px 10px;font-size:12.5px;border-radius:8px;}
+  .btn-ghost{background:transparent;border-color:transparent;color:var(--ink-3);}
+  .btn-ghost:hover{background:#f2f5fc;color:var(--ink);}
+
+  .tag{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;
+    background:#eef2f9;color:var(--ink-2);white-space:nowrap;
+  }
+  .tag-blue{background:var(--brand-soft);color:var(--brand);}
+  .tag-green{background:var(--green-soft);color:var(--green);}
+  .tag-amber{background:var(--amber-soft);color:var(--amber);}
+  .tag-red{background:var(--red-soft);color:var(--red);}
+  .tag-purple{background:var(--purple-soft);color:var(--purple);}
+  .tag-gray{background:#f1f3f8;color:var(--ink-3);}
+
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px;}
+  .field .req{color:var(--red);margin-left:2px;}
+  .input,.select,.textarea{
+    width:100%;padding:9px 12px;border:1px solid var(--line);
+    border-radius:9px;background:#fff;outline:none;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .input:focus,.select:focus,.textarea:focus{
+    border-color:var(--brand);box-shadow:0 0 0 3px rgba(59,110,246,.12);
+  }
+  .textarea{resize:vertical;min-height:90px;line-height:1.6;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;}
+  .row > *{flex:1;min-width:0;}
+
+  .empty{
+    text-align:center;padding:44px 20px;color:var(--ink-3);
+    border:1px dashed #d8e0ee;border-radius:var(--radius);background:#fbfcfe;
+  }
+  .empty .big{font-size:30px;margin-bottom:8px;opacity:.6;}
+
+  /* ---------- 条目卡片 ---------- */
+  .entry{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;box-shadow:var(--shadow);
+    transition:box-shadow .15s,border-color .15s;
+  }
+  .entry:hover{border-color:#d3ddf0;}
+  .entry + .entry{margin-top:12px;}
+  .entry-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;}
+  .entry-word{font-size:17px;font-weight:700;letter-spacing:.2px;}
+  .entry-phonetic{font-size:12.5px;color:var(--ink-3);font-family:"SF Mono",Menlo,Consolas,monospace;}
+  .entry-pos{font-size:12px;color:var(--purple);font-weight:600;font-style:italic;}
+  .entry-meaning{font-size:14px;color:var(--ink);margin-top:2px;}
+  .entry-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+  .entry-body{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:grid;gap:8px;}
+  .kv{display:flex;gap:8px;font-size:13px;}
+  .kv .k{color:var(--ink-3);flex:0 0 76px;font-weight:500;}
+  .kv .v{color:var(--ink-2);flex:1;min-width:0;word-break:break-word;}
+  .kv .v.en{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;color:#334155;}
+  .entry-actions{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;}
+  .entry-actions .btn{padding:4px 9px;font-size:12px;border-radius:7px;}
+
+  .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;}
+  .filters .f{display:flex;flex-direction:column;gap:5px;}
+  .filters .f label{font-size:11.5px;color:var(--ink-3);font-weight:600;}
+  .filters .input,.filters .select{padding:7px 10px;font-size:13px;min-width:120px;}
+  .filters .search{min-width:220px;}
+
+  /* ---------- 查漏补缺 ---------- */
+  .err-item{
+    border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;
+  }
+  .err-item + .err-item{margin-top:10px;}
+  .err-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;}
+  .wrong{color:var(--red);text-decoration:line-through;text-decoration-color:rgba(220,38,38,.5);font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;}
+  .right{color:var(--green);font-weight:600;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;}
+  .arrow{color:var(--ink-3);}
+  .reason{font-size:12.5px;color:var(--ink-3);margin-top:8px;}
+
+  /* ---------- 复习 ---------- */
+  .review-box{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px 28px;min-height:280px;
+    display:flex;flex-direction:column;
+  }
+  .review-q{font-size:24px;font-weight:700;letter-spacing:.3px;line-height:1.4;}
+  .review-q.cn{font-size:22px;}
+  .review-hint{font-size:12.5px;color:var(--ink-3);margin-bottom:14px;font-weight:600;letter-spacing:.4px;}
+  .review-answer{
+    margin-top:18px;padding-top:18px;border-top:1px dashed var(--line);
+    animation:fade .2s ease;
+  }
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+  .review-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;}
+  .review-progress{font-size:12.5px;color:var(--ink-3);margin-bottom:10px;}
+  .mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+  .mode-tab{
+    padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-2);font-size:13px;font-weight:500;
+  }
+  .mode-tab.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+
+  /* ---------- 导入 ---------- */
+  .cand{
+    border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;
+  }
+  .cand + .cand{margin-top:10px;}
+  .cand.checked{border-color:#bcd0ff;background:#fbfdff;}
+  .cand-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .cand-head input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand);cursor:pointer;}
+  .cand-fields{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 10px;margin-top:10px;}
+  @media (max-width:900px){.cand-fields{grid-template-columns:1fr 1fr;}}
+  .cand-fields .field{margin:0;}
+  .cand-fields .field label{font-size:11px;margin-bottom:3px;}
+  .cand-fields .input,.cand-fields .select{padding:5px 8px;font-size:12.5px;}
+  .cand-sentence{
+    margin-top:8px;font-size:12px;color:var(--ink-3);
+    background:#f7f9fd;border:1px solid var(--line);border-radius:8px;
+    padding:6px 10px;line-height:1.5;word-break:break-word;
+  }
+  .cand-sentence .k{font-weight:600;color:var(--ink-2);margin-right:6px;}
+  .cand-sentence .en{font-family:"SF Mono",Menlo,Consolas,monospace;color:#334155;}
+
+  /* ---------- 今日复习列表 ---------- */
+  .due-list{display:grid;gap:8px;}
+  .due-item{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;
+    cursor:pointer;transition:border-color .15s,background .15s;
+  }
+  .due-item:hover{border-color:#bcd0ff;background:#fbfdff;}
+  .due-item.current{border-color:var(--brand);background:var(--brand-soft);}
+  .due-item .due-content{font-weight:600;font-size:13.5px;word-break:break-word;}
+  .due-item .due-meta{font-size:12px;color:var(--ink-3);}
+
+  /* ---------- 回顾 ---------- */
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+  .bar-label{flex:0 0 130px;font-size:13px;color:var(--ink-2);white-space:normal;word-break:break-word;line-height:1.35;}
+  .bar-track{flex:1;height:10px;background:#eef2f9;border-radius:999px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#3b6ef6,#7c3aed);}
+  .bar-fill.red{background:linear-gradient(90deg,#f87171,#dc2626);}
+  .bar-fill.amber{background:linear-gradient(90deg,#fbbf24,#d97706);}
+  .bar-num{flex:0 0 42px;text-align:right;font-size:12.5px;font-weight:700;color:var(--ink-2);}
+
+  .seg{display:inline-flex;background:#eef2f9;border-radius:9px;padding:3px;}
+  .seg button{
+    border:none;background:transparent;padding:6px 16px;border-radius:7px;
+    font-size:13px;font-weight:600;color:var(--ink-3);
+  }
+  .seg button.active{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(16,24,40,.1);}
+
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);
+    background:#1f2937;color:#fff;padding:10px 20px;border-radius:10px;
+    font-size:13.5px;font-weight:500;opacity:0;pointer-events:none;
+    transition:all .25s;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.2);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  .confirm-inline{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--red-soft);border:1px solid #f3c9c9;border-radius:8px;
+    padding:3px 6px 3px 10px;font-size:12px;color:var(--red);font-weight:600;
+  }
+  .confirm-inline button{
+    border:none;background:#fff;border-radius:6px;padding:3px 8px;font-size:11.5px;
+    font-weight:600;color:var(--red);border:1px solid #f3c9c9;
+  }
+  .confirm-inline button.ok{background:var(--red);color:#fff;border-color:var(--red);}
+  .confirm-inline button.no{color:var(--ink-2);border-color:var(--line);}
+
+  .hidden{display:none !important;}
+  .muted{color:var(--ink-3);}
+  .mono{font-family:"SF Mono",Menlo,Consolas,monospace;}
+  .spacer{flex:1;}
+  .mt8{margin-top:8px;}
+  .mt16{margin-top:16px;}
+  .mb12{margin-bottom:12px;}
+  .flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">EN</div>
+      <div>
+        <div class="brand-name">英语学习笔记本</div>
+        <div class="brand-sub">EnglishMaster 学习助手</div>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="sidebar-foot">
+      <div class="hint">数据保存在本机浏览器中，不会上传。</div>
+      <button class="btn btn-sm" style="width:100%" id="btnReset">重置示例数据</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="container" id="view"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     工具函数
+     ========================================================= */
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+
+  function esc(s){
+    if (s === null || s === undefined) return "";
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  function escAttr(s){ return esc(s); }
+
+  function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+  function fmtDate(d){
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function todayStr(){ return fmtDate(new Date()); }
+  function addDays(dateStr, n){
+    const p = dateStr.split("-").map(Number);
+    const d = new Date(p[0], p[1] - 1, p[2]);
+    d.setDate(d.getDate() + n);
+    return fmtDate(d);
+  }
+  function daysAgo(n){ return addDays(todayStr(), -n); }
+  function uid(){
+    return "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  function toast(msg){
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("show"), 1900);
+  }
+
+  const TYPES = ["生词", "语法", "表达", "发音"];
+  const MASTERY = ["新学", "复习中", "已掌握"];
+  const CATEGORIES = ["时态", "冠词", "介词", "单复数", "不地道表达", "近义词辨析", "固定搭配", "其他"];
+  const INTERVALS = [1, 3, 7, 15];
+
+  const TYPE_COLOR = {
+    "生词": "tag-blue",
+    "语法": "tag-red",
+    "表达": "tag-amber",
+    "发音": "tag-purple"
+  };
+  const MASTERY_COLOR = {
+    "新学": "tag-gray",
+    "复习中": "tag-amber",
+    "已掌握": "tag-green"
+  };
+
+  /* =========================================================
+     数据层
+     ========================================================= */
+  const STORAGE_KEY = "english_notebook_v1";
+  let entries = [];
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (!Array.isArray(data)) return null;
+      return data;
+    }catch(e){ return null; }
+  }
+  function save(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    }catch(e){
+      toast("保存失败：本地存储空间不足");
+    }
+  }
+
+  function normalizeEntry(e){
+    return {
+      id: e.id || uid(),
+      type: TYPES.indexOf(e.type) >= 0 ? e.type : "生词",
+      content: e.content || "",
+      meaning: e.meaning || "",
+      phonetic: e.phonetic || "",
+      pos: e.pos || "",
+      example: e.example || "",
+      exampleCn: e.exampleCn || "",
+      originalSentence: e.originalSentence || "",
+      source: e.source || "",
+      date: e.date || todayStr(),
+      correction: e.correction || "",
+      reason: e.reason || "",
+      category: e.category || "其他",
+      tags: Array.isArray(e.tags) ? e.tags.slice() : [],
+      mastery: MASTERY.indexOf(e.mastery) >= 0 ? e.mastery : "新学",
+      reviewStage: typeof e.reviewStage === "number" ? e.reviewStage : 0,
+      nextReview: e.nextReview || todayStr(),
+      forgottenCount: typeof e.forgottenCount === "number" ? e.forgottenCount : 0,
+      isExample: !!e.isExample,
+      createdAt: e.createdAt || Date.now()
+    };
+  }
+
+  /* ---------- 预置示例数据 ---------- */
+  function seedData(){
+    const t = todayStr();
+    const list = [
+      {
+        type:"生词", content:"resilient", phonetic:"/rɪˈzɪliənt/", pos:"adj.",
+        meaning:"有韧性的；能迅速恢复的",
+        example:"She is resilient and never gives up easily.",
+        exampleCn:"她很有韧性，从不轻易放弃。",
+        originalSentence:"I think you are really resilient after that failure.",
+        source:"12月17日 与 EnglishMaster 通话",
+        date: daysAgo(0), tags:["示例","通话中出现","容易混淆"],
+        mastery:"新学", reviewStage:0, nextReview: t, forgottenCount:0
+      },
+      {
+        type:"生词", content:"procrastinate", phonetic:"/prəˈkræstɪneɪt/", pos:"v.",
+        meaning:"拖延；耽搁",
+        example:"Don't procrastinate on your homework.",
+        exampleCn:"不要拖延你的作业。",
+        originalSentence:"I always procrastinate when I have to write a report.",
+        source:"12月16日 与 EnglishMaster 通话",
+        date: daysAgo(1), tags:["示例","通话中出现"],
+        mastery:"复习中", reviewStage:1, nextReview: t, forgottenCount:1
+      },
+      {
+        type:"生词", content:"ambiguous", phonetic:"/æmˈbɪɡjuəs/", pos:"adj.",
+        meaning:"模棱两可的；含糊不清的",
+        example:"His answer was ambiguous.",
+        exampleCn:"他的回答含糊不清。",
+        originalSentence:"The question is ambiguous, I don't know what they mean.",
+        source:"12月15日 与 EnglishMaster 通话",
+        date: daysAgo(2), tags:["示例","容易混淆"],
+        mastery:"复习中", reviewStage:2, nextReview: t, forgottenCount:2
+      },
+      {
+        type:"生词", content:"inevitable", phonetic:"/ɪnˈevɪtəbl/", pos:"adj.",
+        meaning:"不可避免的；必然发生的",
+        example:"Change is inevitable.",
+        exampleCn:"变化是不可避免的。",
+        originalSentence:"It is inevitable that we will make mistakes.",
+        source:"12月14日 与 EnglishMaster 通话",
+        date: daysAgo(3), tags:["示例"],
+        mastery:"已掌握", reviewStage:3, nextReview: addDays(t, 15), forgottenCount:0
+      },
+      {
+        type:"生词", content:"take into account", phonetic:"/teɪk ˈɪntuː əˈkaʊnt/", pos:"phr.",
+        meaning:"考虑到；把……考虑进去",
+        example:"We should take the weather into account.",
+        exampleCn:"我们应该把天气考虑进去。",
+        originalSentence:"You need to take into account the cost before buying it.",
+        source:"12月13日 与 EnglishMaster 通话",
+        date: daysAgo(4), tags:["示例","固定搭配"],
+        mastery:"复习中", reviewStage:1, nextReview: t, forgottenCount:0
+      },
+      {
+        type:"生词", content:"reluctant", phonetic:"/rɪˈlʌktənt/", pos:"adj.",
+        meaning:"不情愿的；勉强的",
+        example:"He was reluctant to admit his mistake.",
+        exampleCn:"他不情愿承认自己的错误。",
+        originalSentence:"I am reluctant to change my plan.",
+        source:"12月12日 与 EnglishMaster 通话",
+        date: daysAgo(5), tags:["示例","容易混淆"],
+        mastery:"新学", reviewStage:0, nextReview: t, forgottenCount:0
+      },
+      {
+        type:"语法", content:"I go to the park yesterday.",
+        correction:"I went to the park yesterday.",
+        reason:"yesterday 表示过去时间，应用一般过去时 went。",
+        category:"时态",
+        meaning:"我昨天去了公园。",
+        originalSentence:"I go to the park yesterday.",
+        source:"12月17日 与 EnglishMaster 通话",
+        date: daysAgo(0), tags:["示例","通话中出现"],
+        mastery:"新学", reviewStage:0, nextReview: t, forgottenCount:0
+      },
+      {
+        type:"语法", content:"He is engineer.",
+        correction:"He is an engineer.",
+        reason:"engineer 以元音音素开头，单数可数名词前需用冠词 an。",
+        category:"冠词",
+        meaning:"他是一名工程师。",
+        originalSentence:"He is engineer in a big company.",
+        source:"12月16日 与 EnglishMaster 通话",
+        date: daysAgo(1), tags:["示例","通话中出现"],
+        mastery:"复习中", reviewStage:1, nextReview: t, forgottenCount:1
+      },
+      {
+        type:"语法", content:"I am interested on music.",
+        correction:"I am interested in music.",
+        reason:"be interested in 是固定搭配，介词用 in。",
+        category:"介词",
+        meaning:"我对音乐感兴趣。",
+        originalSentence:"I am interested on music since I was a child.",
+        source:"12月15日 与 EnglishMaster 通话",
+        date: daysAgo(2), tags:["示例","固定搭配"],
+        mastery:"复习中", reviewStage:2, nextReview: t, forgottenCount:0
+      },
+      {
+        type:"语法", content:"There are many informations.",
+        correction:"There is a lot of information.",
+        reason:"information 是不可数名词，没有复数形式。",
+        category:"单复数",
+        meaning:"有很多信息。",
+        originalSentence:"There are many informations on the website.",
+        source:"12月14日 与 EnglishMaster 通话",
+        date: daysAgo(3), tags:["示例","容易混淆"],
+        mastery:"新学", reviewStage:0, nextReview: t, forgottenCount:0
+      },
+      {
+        type:"语法", content:"I have finished my homework yesterday.",
+        correction:"I finished my homework yesterday.",
+        reason:"yesterday 表示过去时间，不能用现在完成时，应用一般过去时。",
+        category:"时态",
+        meaning:"我昨天完成了作业。",
+        originalSentence:"I have finished my homework yesterday.",
+        source:"12月13日 与 EnglishMaster 通话",
+        date: daysAgo(4), tags:["示例","通话中出现"],
+        mastery:"新学", reviewStage:0, nextReview: t, forgottenCount:0
+      },
+      {
+        type:"语法", content:"She go to school every day.",
+        correction:"She goes to school every day.",
+        reason:"主语是第三人称单数，一般现在时动词要加 -s。",
+        category:"时态",
+        meaning:"她每天去上学。",
+        originalSentence:"She go to school every day by bus.",
+        source:"12月12日 与 EnglishMaster 通话",
+        date: daysAgo(5), tags:["示例","通话中出现"],
+        mastery:"新学", reviewStage:0, nextReview: t, forgottenCount:0
+      },
+      {
+        type:"语法", content:"I bought a apple.",
+        correction:"I bought an apple.",
+        reason:"apple 以元音音素开头，单数可数名词前需用冠词 an。",
+        category:"冠词",
+        meaning:"我买了一个苹果。",
+        originalSentence:"I bought a apple at the supermarket.",
+        source:"12月11日 与 EnglishMaster 通话",
+        date: daysAgo(6), tags:["示例","通话中出现"],
+        mastery:"新学", reviewStage:0, nextReview: t, forgottenCount:0
+      },
+      {
+        type:"表达", content:"open the light",
+        correction:"turn on the light",
+        reason:"开灯的固定说法是 turn on，不用 open。",
+        category:"不地道表达",
+        meaning:"开灯",
+        originalSentence:"Could you open the light? It's dark here.",
+        source:"12月17日 与 EnglishMaster 通话",
+        date: daysAgo(0), tags:["示例","通话中出现"],
+        mastery:"新学", reviewStage:0, nextReview: t, forgottenCount:0
+      },
+      {
+        type:"表达", content:"I very like this movie.",
+        correction:"I really like this movie.",
+        reason:"very 不能直接修饰动词，应用 really 或 very much。",
+        category:"不地道表达",
+        meaning:"我非常喜欢这部电影。",
+        originalSentence:"I very like this movie, it's so funny.",
+        source:"12月16日 与 EnglishMaster 通话",
+        date: daysAgo(1), tags:["示例","通话中出现"],
+        mastery:"复习中", reviewStage:1, nextReview: t, forgottenCount:0
+      },
+      {
+        type:"表达", content:"say / tell / speak / talk",
+        correction:"say 强调说的内容；tell 强调告诉某人；speak 强调语言或正式发言；talk 强调交谈。",
+        reason:"近义词辨析：注意宾语和语境。",
+        category:"近义词辨析",
+        meaning:"说 / 告诉 / 讲 / 谈",
+        originalSentence:"I want to say you something. (应为 tell you something)",
+        source:"12月15日 与 EnglishMaster 通话",
+        date: daysAgo(2), tags:["示例","容易混淆"],
+        mastery:"复习中", reviewStage:2, nextReview: t, forgottenCount:1
+      },
+      {
+        type:"发音", content:"comfortable", phonetic:"/ˈkʌmftəbl/", pos:"adj.",
+        meaning:"舒适的",
+        example:"This chair is very comfortable.",
+        exampleCn:"这把椅子很舒服。",
+        originalSentence:"The sofa is comfortable.",
+        source:"12月14日 与 EnglishMaster 通话",
+        date: daysAgo(3), tags:["示例","通话中出现"],
+        mastery:"新学", reviewStage:0, nextReview: t, forgottenCount:0
+      },
+      {
+        type:"发音", content:"vegetable", phonetic:"/ˈvedʒtəbl/", pos:"n.",
+        meaning:"蔬菜",
+        example:"I eat vegetables every day.",
+        exampleCn:"我每天都吃蔬菜。",
+        originalSentence:"I like vegetable soup.",
+        source:"12月13日 与 EnglishMaster 通话",
+        date: daysAgo(4), tags:["示例"],
+        mastery:"复习中", reviewStage:1, nextReview: t, forgottenCount:0
+      }
+    ];
+    return list.map(function(item, i){
+      const base = normalizeEntry(item);
+      base.id = "seed" + (i + 1);
+      base.isExample = true;
+      base.createdAt = Date.now() - (15 - i) * 3600000;
+      return base;
+    });
+  }
+
+  function initData(){
+    const loaded = load();
+    if (loaded && loaded.length){
+      entries = loaded.map(normalizeEntry);
+    } else {
+      entries = seedData();
+      save();
+    }
+  }
+
+  /* =========================================================
+     路由
+     ========================================================= */
+  const VIEWS = [
+    { key:"notebook", label:"笔记本", icon:"📒" },
+    { key:"add",      label:"新增条目", icon:"➕" },
+    { key:"errors",   label:"查漏补缺", icon:"🔍" },
+    { key:"review",   label:"复习", icon:"🔁" },
+    { key:"import",   label:"从对话导入", icon:"💬" },
+    { key:"summary",  label:"学习回顾", icon:"📊" }
+  ];
+
+  function currentView(){
+    const q = new URLSearchParams(location.search);
+    const qv = q.get("view");
+    if (qv && VIEWS.some(v => v.key === qv)) return qv;
+    const h = (location.hash || "").replace(/^#\/?/, "").split("?")[0];
+    if (h && VIEWS.some(v => v.key === h)) return h;
+    return "notebook";
+  }
+
+  function navigate(view){
+    location.hash = "#/" + view;
+  }
+
+  function renderNav(){
+    const cur = currentView();
+    const due = dueCount();
+    const nav = $("#nav");
+    nav.innerHTML = VIEWS.map(function(v){
+      let badge = "";
+      if (v.key === "review" && due > 0){
+        badge = '<span class="nav-badge">' + due + '</span>';
+      }
+      return '<button class="nav-item' + (v.key === cur ? " active" : "") + '" data-nav="' + escAttr(v.key) + '">' +
+        '<span class="nav-ico">' + v.icon + '</span>' +
+        '<span>' + esc(v.label) + '</span>' + badge + '</button>';
+    }).join("");
+    $$("#nav .nav-item").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        navigate(btn.getAttribute("data-nav"));
+      });
+    });
+  }
+
+  /* =========================================================
+     统计辅助
+     ========================================================= */
+  function dueCount(){
+    const t = todayStr();
+    return entries.filter(function(e){
+      return e.mastery !== "已掌握" && e.nextReview <= t;
+    }).length;
+  }
+  function countByType(type){
+    return entries.filter(e => e.type === type).length;
+  }
+  function allTags(){
+    const set = {};
+    entries.forEach(function(e){
+      (e.tags || []).forEach(function(t){ set[t] = true; });
+    });
+    return Object.keys(set).sort();
+  }
+
+  /* =========================================================
+     视图：笔记本
+     ========================================================= */
+  const filterState = {
+    q: "",
+    type: "",
+    mastery: "",
+    tag: "",
+    dateFrom: "",
+    dateTo: ""
+  };
+
+  function renderNotebook(){
+    const view = $("#view");
+    const due = dueCount();
+    const total = entries.length;
+    const mastered = entries.filter(e => e.mastery === "已掌握").length;
+    const learning = entries.filter(e => e.mastery === "复习中").length;
+
+    view.innerHTML =
+      '<div class="page-head">' +
+        '<div>' +
+          '<h1 class="page-title">笔记本</h1>' +
+          '<div class="page-desc">管理你的生词、语法、表达与发音条目</div>' +
+        '</div>' +
+        '<div class="flex">' +
+          '<button class="btn" id="btnExportTxt">导出 TXT</button>' +
+          '<button class="btn" id="btnExportCsv">导出 CSV</button>' +
+          '<button class="btn btn-primary" id="btnGoAdd">＋ 新增条目</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="grid grid-4 mb12">' +
+        '<div class="stat"><div class="stat-label">全部条目</div><div class="stat-value">' + total + '</div></div>' +
+        '<div class="stat"><div class="stat-label">今日待复习</div><div class="stat-value blue">' + due + '</div></div>' +
+        '<div class="stat"><div class="stat-label">复习中</div><div class="stat-value amber">' + learning + '</div></div>' +
+        '<div class="stat"><div class="stat-label">已掌握</div><div class="stat-value green">' + mastered + '</div></div>' +
+      '</div>' +
+
+      '<div class="card mb12">' +
+        '<div class="filters">' +
+          '<div class="f"><label>关键字搜索</label>' +
+            '<input class="input search" id="fQ" placeholder="搜索单词、释义、例句、标签…" value="' + escAttr(filterState.q) + '"></div>' +
+          '<div class="f"><label>类型</label>' +
+            '<select class="select" id="fType">' +
+              '<option value="">全部类型</option>' +
+              TYPES.map(t => '<option value="' + escAttr(t) + '"' + (filterState.type === t ? " selected" : "") + '>' + esc(t) + '</option>').join("") +
+            '</select></div>' +
+          '<div class="f"><label>掌握程度</label>' +
+            '<select class="select" id="fMastery">' +
+              '<option value="">全部程度</option>' +
+              MASTERY.map(m => '<option value="' + escAttr(m) + '"' + (filterState.mastery === m ? " selected" : "") + '>' + esc(m) + '</option>').join("") +
+            '</select></div>' +
+          '<div class="f"><label>标签</label>' +
+            '<select class="select" id="fTag">' +
+              '<option value="">全部标签</option>' +
+              allTags().map(t => '<option value="' + escAttr(t) + '"' + (filterState.tag === t ? " selected" : "") + '>' + esc(t) + '</option>').join("") +
+            '</select></div>' +
+          '<div class="f"><label>开始日期</label>' +
+            '<input class="input" type="date" id="fFrom" lang="zh-CN" value="' + escAttr(filterState.dateFrom) + '"></div>' +
+          '<div class="f"><label>结束日期</label>' +
+            '<input class="input" type="date" id="fTo" lang="zh-CN" value="' + escAttr(filterState.dateTo) + '"></div>' +
+          '<div class="f"><label>&nbsp;</label>' +
+            '<button class="btn" id="btnClearFilter">清空筛选</button></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div id="entryList"></div>';
+
+    $("#btnGoAdd").addEventListener("click", () => navigate("add"));
+    $("#btnExportTxt").addEventListener("click", exportTxt);
+    $("#btnExportCsv").addEventListener("click", exportCsv);
+
+    function bindFilter(id, key){
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener("input", function(){
+        filterState[key] = el.value;
+        renderEntryList();
+      });
+      el.addEventListener("change", function(){
+        filterState[key] = el.value;
+        renderEntryList();
+      });
+    }
+    bindFilter("#fQ", "q");
+    bindFilter("#fType", "type");
+    bindFilter("#fMastery", "mastery");
+    bindFilter("#fTag", "tag");
+    bindFilter("#fFrom", "dateFrom");
+    bindFilter("#fTo", "dateTo");
+
+    $("#btnClearFilter").addEventListener("click", function(){
+      filterState.q = ""; filterState.type = ""; filterState.mastery = "";
+      filterState.tag = ""; filterState.dateFrom = ""; filterState.dateTo = "";
+      renderNotebook();
+    });
+
+    renderEntryList();
+  }
+
+  function filteredEntries(){
+    const q = filterState.q.trim().toLowerCase();
+    return entries.filter(function(e){
+      if (filterState.type && e.type !== filterState.type) return false;
+      if (filterState.mastery && e.mastery !== filterState.mastery) return false;
+      if (filterState.tag && (e.tags || []).indexOf(filterState.tag) < 0) return false;
+      if (filterState.dateFrom && e.date < filterState.dateFrom) return false;
+      if (filterState.dateTo && e.date > filterState.dateTo) return false;
+      if (q){
+        const hay = [
+          e.content, e.meaning, e.phonetic, e.pos, e.example, e.exampleCn,
+          e.originalSentence, e.source, e.correction, e.reason, e.category,
+          (e.tags || []).join(" ")
+        ].join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    }).sort(function(a, b){
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+  }
+
+  function renderEntryList(){
+    const box = $("#entryList");
+    if (!box) return;
+    const list = filteredEntries();
+    if (!list.length){
+      box.innerHTML = '<div class="empty"><div class="big">📭</div><div>没有符合条件的条目</div>' +
+        '<div class="mt8"><button class="btn btn-primary btn-sm" id="emptyAdd">新增条目</button></div></div>';
+      const b = $("#emptyAdd");
+      if (b) b.addEventListener("click", () => navigate("add"));
+      return;
+    }
+    box.innerHTML = list.map(entryCardHtml).join("");
+    bindEntryActions(box);
+  }
+
+  function entryCardHtml(e){
+    const tags = (e.tags || []).map(function(t){
+      return '<span class="tag">' + esc(t) + '</span>';
+    }).join("");
+
+    let body = "";
+    if (e.type === "生词" || e.type === "发音"){
+      if (e.example) body += kv("例句", e.example, true);
+      if (e.exampleCn) body += kv("中文解释", e.exampleCn);
+      if (e.originalSentence) body += kv("出现原句", e.originalSentence, true);
+    } else {
+      if (e.correction) body += kv("正确说法", e.correction, true);
+      if (e.reason) body += kv("简短原因", e.reason);
+      if (e.category) body += kv("子类", e.category);
+      if (e.originalSentence) body += kv("出现原句", e.originalSentence, true);
+    }
+    if (e.source) body += kv("来源", e.source);
+    body += kv("日期", e.date);
+    body += kv("复习", "阶段 " + e.reviewStage + " · 下次 " + e.nextReview + " · 忘记 " + e.forgottenCount + " 次");
+
+    const isDue = e.mastery !== "已掌握" && e.nextReview <= todayStr();
+
+    return '<div class="entry" data-id="' + escAttr(e.id) + '">' +
+      '<div class="entry-head">' +
+        '<div style="flex:1;min-width:0">' +
+          '<div class="flex" style="gap:8px">' +
+            '<span class="entry-word">' + esc(e.content) + '</span>' +
+            (e.phonetic ? '<span class="entry-phonetic">' + esc(e.phonetic) + '</span>' : '') +
+            (e.pos ? '<span class="entry-pos">' + esc(e.pos) + '</span>' : '') +
+          '</div>' +
+          (e.meaning ? '<div class="entry-meaning">' + esc(e.meaning) + '</div>' : '') +
+        '</div>' +
+        '<div class="entry-actions">' +
+          (e.mastery !== "已掌握" ? '<button class="btn btn-green" data-act="master">标记已掌握</button>' : '') +
+          '<button class="btn" data-act="edit">编辑</button>' +
+          '<button class="btn btn-danger" data-act="del">删除</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="entry-meta">' +
+        '<span class="tag ' + TYPE_COLOR[e.type] + '">' + esc(e.type) + '</span>' +
+        '<span class="tag ' + MASTERY_COLOR[e.mastery] + '">' + esc(e.mastery) + '</span>' +
+        (isDue ? '<span class="tag tag-red">今日待复习</span>' : '') +
+        tags +
+      '</div>' +
+      '<div class="entry-body">' + body + '</div>' +
+    '</div>';
+  }
+
+  function kv(k, v, mono){
+    return '<div class="kv"><div class="k">' + esc(k) + '</div><div class="v' + (mono ? " en" : "") + '">' + esc(v) + '</div></div>';
+  }
+
+  function bindEntryActions(root){
+    $$("[data-act]", root).forEach(function(btn){
+      btn.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        const card = btn.closest(".entry");
+        if (!card) return;
+        const id = card.getAttribute("data-id");
+        const act = btn.getAttribute("data-act");
+        const entry = entries.find(e => e.id === id);
+        if (!entry) return;
+
+        if (act === "master"){
+          entry.mastery = "已掌握";
+          entry.reviewStage = 3;
+          entry.nextReview = addDays(todayStr(), 15);
+          save();
+          toast("已标记为已掌握");
+          rerender();
+        } else if (act === "edit"){
+          openEditModal(entry);
+        } else if (act === "del"){
+          showInlineConfirm(btn, function(){
+            entries = entries.filter(e => e.id !== id);
+            save();
+            toast("已删除");
+            rerender();
+          });
+        }
+      });
+    });
+  }
+
+  function showInlineConfirm(btn, onConfirm){
+    const wrap = document.createElement("span");
+    wrap.className = "confirm-inline";
+    wrap.innerHTML = '确认删除？<button class="ok">删除</button><button class="no">取消</button>';
+    btn.parentNode.insertBefore(wrap, btn);
+    btn.classList.add("hidden");
+    wrap.querySelector(".ok").addEventListener("click", function(){
+      wrap.remove();
+      onConfirm();
+    });
+    wrap.querySelector(".no").addEventListener("click", function(){
+      wrap.remove();
+      btn.classList.remove("hidden");
+    });
+  }
+
+  /* =========================================================
+     编辑弹窗（页面内）
+     ========================================================= */
+  function openEditModal(entry){
+    const overlay = document.createElement("div");
+    overlay.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 20px;overflow:auto;z-index:1000;";
+    overlay.innerHTML =
+      '<div class="card" style="max-width:760px;width:100%;margin:0">' +
+        '<div class="card-title"><span class="dot"></span>编辑条目</div>' +
+        '<div id="editForm"></div>' +
+        '<div class="flex" style="justify-content:flex-end;margin-top:16px">' +
+          '<button class="btn" id="editCancel">取消</button>' +
+          '<button class="btn btn-primary" id="editSave">保存修改</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    const formBox = overlay.querySelector("#editForm");
+    formBox.innerHTML = entryFormHtml(entry, "edit");
+    bindTypeToggle(formBox);
+
+    overlay.querySelector("#editCancel").addEventListener("click", () => overlay.remove());
+    overlay.addEventListener("click", function(ev){
+      if (ev.target === overlay) overlay.remove();
+    });
+    overlay.querySelector("#editSave").addEventListener("click", function(){
+      const data = readEntryForm(formBox);
+      if (!data.content){
+        toast("请填写内容");
+        return;
+      }
+      Object.assign(entry, data);
+      save();
+      overlay.remove();
+      toast("已保存修改");
+      rerender();
+    });
+  }
+
+  /* =========================================================
+     表单（新增 / 编辑共用）
+     ========================================================= */
+  function entryFormHtml(e, prefix){
+    const type = e.type || "生词";
+    return '' +
+      '<div class="row">' +
+        '<div class="field"><label>类型<span class="req">*</span></label>' +
+          '<select class="select" data-f="type" id="' + prefix + 'Type">' +
+            TYPES.map(t => '<option value="' + escAttr(t) + '"' + (type === t ? " selected" : "") + '>' + esc(t) + '</option>').join("") +
+          '</select></div>' +
+        '<div class="field"><label>日期</label>' +
+          '<input class="input" type="date" lang="zh-CN" data-f="date" value="' + escAttr(e.date || todayStr()) + '"></div>' +
+        '<div class="field"><label>掌握程度</label>' +
+          '<select class="select" data-f="mastery">' +
+            MASTERY.map(m => '<option value="' + escAttr(m) + '"' + ((e.mastery || "新学") === m ? " selected" : "") + '>' + esc(m) + '</option>').join("") +
+          '</select></div>' +
+      '</div>' +
+
+      '<div class="field"><label>内容（英文单词 / 短语 / 错误说法）<span class="req">*</span></label>' +
+        '<input class="input" data-f="content" value="' + escAttr(e.content || "") + '" placeholder="例如：resilient 或 I go to the park yesterday."></div>' +
+
+      '<div class="field"><label>中文释义</label>' +
+        '<input class="input" data-f="meaning" value="' + escAttr(e.meaning || "") + '" placeholder="例如：有韧性的"></div>' +
+
+      '<div class="row" data-show="word">' +
+        '<div class="field"><label>音标</label>' +
+          '<input class="input" data-f="phonetic" value="' + escAttr(e.phonetic || "") + '" placeholder="/rɪˈzɪliənt/"></div>' +
+        '<div class="field"><label>词性</label>' +
+          '<input class="input" data-f="pos" value="' + escAttr(e.pos || "") + '" placeholder="adj. / v. / n."></div>' +
+      '</div>' +
+
+      '<div class="row" data-show="word">' +
+        '<div class="field"><label>例句</label>' +
+          '<input class="input" data-f="example" value="' + escAttr(e.example || "") + '" placeholder="She is resilient."></div>' +
+        '<div class="field"><label>例句中文解释</label>' +
+          '<input class="input" data-f="exampleCn" value="' + escAttr(e.exampleCn || "") + '" placeholder="她很有韧性。"></div>' +
+      '</div>' +
+
+      '<div class="row" data-show="error">' +
+        '<div class="field"><label>正确说法 / 更自然说法</label>' +
+          '<input class="input" data-f="correction" value="' + escAttr(e.correction || "") + '" placeholder="I went to the park yesterday."></div>' +
+        '<div class="field"><label>子类</label>' +
+          '<select class="select" data-f="category">' +
+            CATEGORIES.map(c => '<option value="' + escAttr(c) + '"' + ((e.category || "其他") === c ? " selected" : "") + '>' + esc(c) + '</option>').join("") +
+          '</select></div>' +
+      '</div>' +
+
+      '<div class="field" data-show="error"><label>简短原因</label>' +
+        '<input class="input" data-f="reason" value="' + escAttr(e.reason || "") + '" placeholder="yesterday 表示过去时间，应用过去式。"></div>' +
+
+      '<div class="field"><label>出现的原句</label>' +
+        '<input class="input" data-f="originalSentence" value="' + escAttr(e.originalSentence || "") + '" placeholder="对话中出现的完整句子"></div>' +
+
+      '<div class="row">' +
+        '<div class="field"><label>来源（哪次对话 / 通话）</label>' +
+          '<input class="input" data-f="source" value="' + escAttr(e.source || "") + '" placeholder="12月17日 与 EnglishMaster 通话"></div>' +
+        '<div class="field"><label>标签（用逗号分隔）</label>' +
+          '<input class="input" data-f="tags" value="' + escAttr((e.tags || []).join("，")) + '" placeholder="通话中出现，容易混淆"></div>' +
+      '</div>';
+  }
+
+  function bindTypeToggle(root){
+    const sel = root.querySelector('[data-f="type"]');
+    if (!sel) return;
+    function apply(){
+      const t = sel.value;
+      const isWord = (t === "生词" || t === "发音");
+      $$('[data-show="word"]', root).forEach(el => el.classList.toggle("hidden", !isWord));
+      $$('[data-show="error"]', root).forEach(el => el.classList.toggle("hidden", isWord));
+    }
+    sel.addEventListener("change", apply);
+    apply();
+  }
+
+  function readEntryForm(root){
+    function val(f){
+      const el = root.querySelector('[data-f="' + f + '"]');
+      return el ? el.value.trim() : "";
+    }
+    const tagsRaw = val("tags");
+    const tags = tagsRaw ? tagsRaw.split(/[,，、;；]/).map(s => s.trim()).filter(Boolean) : [];
+    return {
+      type: val("type") || "生词",
+      content: val("content"),
+      meaning: val("meaning"),
+      phonetic: val("phonetic"),
+      pos: val("pos"),
+      example: val("example"),
+      exampleCn: val("exampleCn"),
+      originalSentence: val("originalSentence"),
+      source: val("source"),
+      date: val("date") || todayStr(),
+      correction: val("correction"),
+      reason: val("reason"),
+      category: val("category") || "其他",
+      tags: tags,
+      mastery: val("mastery") || "新学"
+    };
+  }
+
+  /* =========================================================
+     视图：新增条目
+     ========================================================= */
+  function renderAdd(){
+    const view = $("#view");
+    view.innerHTML =
+      '<div class="page-head">' +
+        '<div>' +
+          '<h1 class="page-title">新增条目</h1>' +
+          '<div class="page-desc">手动记录生词、语法错误、表达或发音问题</div>' +
+        '</div>' +
+        '<div class="flex">' +
+          '<button class="btn" id="btnToImport">从对话导入</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="card-title"><span class="dot"></span>条目信息</div>' +
+        '<div id="addForm"></div>' +
+        '<div class="flex" style="justify-content:flex-end;margin-top:16px">' +
+          '<button class="btn" id="addReset">清空表单</button>' +
+          '<button class="btn btn-primary" id="addSave">保存条目</button>' +
+        '</div>' +
+      '</div>';
+
+    const formBox = $("#addForm");
+    formBox.innerHTML = entryFormHtml({ type:"生词", date: todayStr(), mastery:"新学", tags:["通话中出现"] }, "add");
+    bindTypeToggle(formBox);
+
+    $("#btnToImport").addEventListener("click", () => navigate("import"));
+    $("#addReset").addEventListener("click", function(){
+      formBox.innerHTML = entryFormHtml({ type:"生词", date: todayStr(), mastery:"新学", tags:["通话中出现"] }, "add");
+      bindTypeToggle(formBox);
+      toast("表单已清空");
+    });
+    $("#addSave").addEventListener("click", function(){
+      const data = readEntryForm(formBox);
+      if (!data.content){
+        toast("请填写内容");
+        return;
+      }
+      const e = normalizeEntry(data);
+      e.id = uid();
+      e.createdAt = Date.now();
+      e.reviewStage = 0;
+      e.nextReview = todayStr();
+      e.forgottenCount = 0;
+      e.isExample = false;
+      entries.unshift(e);
+      save();
+      toast("已保存到笔记本");
+      navigate("notebook");
+    });
+  }
+
+  /* =========================================================
+     视图：查漏补缺
+     ========================================================= */
+  function renderErrors(){
+    const view = $("#view");
+    const grammar = entries.filter(e => e.type === "语法");
+    const expression = entries.filter(e => e.type === "表达");
+    const sense = expression.filter(e => e.category === "近义词辨析" || e.category === "固定搭配");
+    const unidiomatic = expression.filter(e => e.category !== "近义词辨析" && e.category !== "固定搭配");
+
+    function block(title, desc, list, colorClass){
+      let inner;
+      if (!list.length){
+        inner = '<div class="empty" style="padding:26px"><div>暂无内容</div></div>';
+      } else {
+        inner = list.map(function(e){
+          return '<div class="err-item">' +
+            '<div class="err-line">' +
+              '<span class="wrong">' + esc(e.content) + '</span>' +
+              '<span class="arrow">→</span>' +
+              '<span class="right">' + esc(e.correction || "（未填写）") + '</span>' +
+              '<span class="spacer"></span>' +
+              '<span class="tag ' + MASTERY_COLOR[e.mastery] + '">' + esc(e.mastery) + '</span>' +
+              (e.category ? '<span class="tag tag-gray">' + esc(e.category) + '</span>' : '') +
+            '</div>' +
+            (e.reason ? '<div class="reason">原因：' + esc(e.reason) + '</div>' : '') +
+            (e.originalSentence ? '<div class="reason">原句：' + esc(e.originalSentence) + '</div>' : '') +
+            '<div class="reason">来源：' + esc(e.source || "未填写") + ' · ' + esc(e.date) + '</div>' +
+          '</div>';
+        }).join("");
+      }
+      return '<div class="card">' +
+        '<div class="card-title"><span class="dot" style="background:' + colorClass + '"></span>' + esc(title) +
+          '<span class="tag tag-gray" style="margin-left:6px">' + list.length + ' 条</span></div>' +
+        '<div class="page-desc mb12">' + esc(desc) + '</div>' +
+        inner +
+      '</div>';
+    }
+
+    view.innerHTML =
+      '<div class="page-head">' +
+        '<div>' +
+          '<h1 class="page-title">查漏补缺</h1>' +
+          '<div class="page-desc">集中查看语法错误、不地道表达与词感问题</div>' +
+        '</div>' +
+        '<div class="flex">' +
+          '<button class="btn btn-primary" id="btnErrAdd">＋ 记录新问题</button>' +
+        '</div>' +
+      '</div>' +
+      block("语法错误", "时态、冠词、介词、单复数等语法问题", grammar, "#dc2626") +
+      block("不地道表达", "错误说法与更自然的说法对比", unidiomatic, "#d97706") +
+      block("词感问题", "近义词辨析与固定搭配", sense, "#7c3aed");
+
+    $("#btnErrAdd").addEventListener("click", () => navigate("add"));
+  }
+
+  /* =========================================================
+     视图：复习
+     ========================================================= */
+  const reviewState = {
+    mode: "en2cn",     // en2cn | cn2en | fix
+    queue: [],
+    index: 0,
+    revealed: false,
+    userInput: "",
+    finished: false,
+    stats: { remembered: 0, forgotten: 0 }
+  };
+
+  function buildReviewQueue(){
+    const t = todayStr();
+    let pool = entries.filter(e => e.mastery !== "已掌握" && e.nextReview <= t);
+    if (reviewState.mode === "fix"){
+      pool = pool.filter(e => e.type === "语法" || e.type === "表达");
+    }
+    pool.sort(function(a, b){
+      if (a.nextReview !== b.nextReview) return a.nextReview < b.nextReview ? -1 : 1;
+      return (a.forgottenCount || 0) - (b.forgottenCount || 0);
+    });
+    return pool;
+  }
+
+  function startReview(mode){
+    reviewState.mode = mode;
+    reviewState.queue = buildReviewQueue();
+    reviewState.index = 0;
+    reviewState.revealed = false;
+    reviewState.userInput = "";
+    reviewState.finished = false;
+    reviewState.stats = { remembered: 0, forgotten: 0 };
+    renderReview();
+  }
+
+  function renderReview(){
+    const view = $("#view");
+    const t = todayStr();
+    const dueAll = entries.filter(e => e.mastery !== "已掌握" && e.nextReview <= t);
+    const dueFix = dueAll.filter(e => e.type === "语法" || e.type === "表达");
+
+    const modeLabels = [
+      { key:"en2cn", label:"看英文想中文", count: dueAll.length },
+      { key:"cn2en", label:"看中文想英文", count: dueAll.length },
+      { key:"fix",   label:"改错句", count: dueFix.length }
+    ];
+
+    let body = "";
+    if (!reviewState.queue.length && !reviewState.finished){
+      body = '<div class="empty"><div class="big">🎉</div>' +
+        '<div>当前模式下没有需要复习的条目</div>' +
+        '<div class="mt8 muted">可以切换复习模式，或去笔记本添加新条目</div></div>';
+    } else if (reviewState.finished){
+      body = '<div class="empty"><div class="big">✅</div>' +
+        '<div>本轮复习完成！</div>' +
+        '<div class="mt8">记得 ' + reviewState.stats.remembered + ' 个，忘了 ' + reviewState.stats.forgotten + ' 个</div>' +
+        '<div class="mt16"><button class="btn btn-primary" id="btnRestart">再来一轮</button></div></div>';
+    } else {
+      const e = reviewState.queue[reviewState.index];
+      const total = reviewState.queue.length;
+      const cur = reviewState.index + 1;
+
+      let questionHtml = "";
+      let answerHtml = "";
+
+      if (reviewState.mode === "en2cn"){
+        questionHtml = '<div class="review-hint">看英文，想中文</div>' +
+          '<div class="review-q">' + esc(e.content) + '</div>' +
+          (e.phonetic ? '<div class="entry-phonetic mt8">' + esc(e.phonetic) + '</div>' : '');
+        answerHtml = '<div class="kv"><div class="k">释义</div><div class="v">' + esc(e.meaning || "（未填写）") + '</div></div>' +
+          (e.example ? '<div class="kv"><div class="k">例句</div><div class="v en">' + esc(e.example) + '</div></div>' : '') +
+          (e.exampleCn ? '<div class="kv"><div class="k">中文</div><div class="v">' + esc(e.exampleCn) + '</div></div>' : '');
+      } else if (reviewState.mode === "cn2en"){
+        questionHtml = '<div class="review-hint">看中文，想英文</div>' +
+          '<div class="review-q cn">' + esc(e.meaning || e.content) + '</div>';
+        answerHtml = '<div class="kv"><div class="k">英文</div><div class="v en">' + esc(e.content) + '</div></div>' +
+          (e.phonetic ? '<div class="kv"><div class="k">音标</div><div class="v en">' + esc(e.phonetic) + '</div></div>' : '') +
+          (e.example ? '<div class="kv"><div class="k">例句</div><div class="v en">' + esc(e.example) + '</div></div>' : '');
+      } else {
+        questionHtml = '<div class="review-hint">改错句：请写出正确说法</div>' +
+          '<div class="review-q" style="color:#dc2626">' + esc(e.content) + '</div>' +
+          '<div class="mt16"><input class="input" id="fixInput" placeholder="输入你认为正确的说法…" value="' + escAttr(reviewState.userInput) + '"></div>';
+        answerHtml = '<div class="kv"><div class="k">正确说法</div><div class="v en" style="color:#16a34a;font-weight:600">' + esc(e.correction || "（未填写）") + '</div></div>' +
+          (e.reason ? '<div class="kv"><div class="k">原因</div><div class="v">' + esc(e.reason) + '</div></div>' : '') +
+          (reviewState.userInput ? '<div class="kv"><div class="k">你的答案</div><div class="v en">' + esc(reviewState.userInput) + '</div></div>' : '');
+      }
+
+      body = '<div class="review-box">' +
+        '<div class="review-progress">第 ' + cur + ' / ' + total + ' 题 · 类型：' + esc(e.type) +
+          (e.category && e.category !== "其他" ? ' · ' + esc(e.category) : '') + '</div>' +
+        questionHtml +
+        (reviewState.revealed ? '<div class="review-answer">' + answerHtml + '</div>' : '') +
+        '<div class="review-actions">' +
+          (!reviewState.revealed
+            ? '<button class="btn btn-primary" id="btnReveal">显示答案</button>'
+            : '<button class="btn btn-green" id="btnRemember">记得 / 答对</button>' +
+              '<button class="btn btn-danger" id="btnForget">忘了 / 答错</button>') +
+          '<span class="spacer"></span>' +
+          '<button class="btn btn-ghost" id="btnSkip">跳过</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    view.innerHTML =
+      '<div class="page-head">' +
+        '<div>' +
+          '<h1 class="page-title">复习</h1>' +
+          '<div class="page-desc">间隔复习：1 天 → 3 天 → 7 天 → 15 天，全部完成后自动标记为已掌握</div>' +
+        '</div>' +
+        '<div class="flex">' +
+          '<span class="tag tag-blue">今日待复习 ' + dueAll.length + ' 条</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mode-tabs">' +
+        modeLabels.map(function(m){
+          return '<button class="mode-tab' + (reviewState.mode === m.key ? " active" : "") + '" data-mode="' + m.key + '">' +
+            esc(m.label) + '（' + m.count + '）</button>';
+        }).join("") +
+      '</div>' +
+      body +
+      renderDueListHtml(dueAll);
+
+    $$(".mode-tab").forEach(function(btn){
+      btn.addEventListener("click", function(){
+startReview(btn.getAttribute("data-mode"));
+      });
+    });
+
+    const btnReveal = $("#btnReveal");
+    if (btnReveal){
+      btnReveal.addEventListener("click", function(){
+        const inp = $("#fixInput");
+        if (inp) reviewState.userInput = inp.value;
+        reviewState.revealed = true;
+        renderReview();
+      });
+    }
+    const fixInput = $("#fixInput");
+    if (fixInput){
+      fixInput.addEventListener("input", function(){
+        reviewState.userInput = fixInput.value;
+      });
+    }
+    const btnRemember = $("#btnRemember");
+    if (btnRemember){
+      btnRemember.addEventListener("click", function(){ answerReview(true); });
+    }
+    const btnForget = $("#btnForget");
+    if (btnForget){
+      btnForget.addEventListener("click", function(){ answerReview(false); });
+    }
+    const btnSkip = $("#btnSkip");
+    if (btnSkip){
+      btnSkip.addEventListener("click", function(){
+        reviewState.index++;
+        reviewState.revealed = false;
+        reviewState.userInput = "";
+        if (reviewState.index >= reviewState.queue.length){
+          reviewState.finished = true;
+        }
+        renderReview();
+      });
+    }
+    const btnRestart = $("#btnRestart");
+    if (btnRestart){
+      btnRestart.addEventListener("click", function(){ startReview(reviewState.mode); });
+    }
+
+    $$(".due-item").forEach(function(el){
+      el.addEventListener("click", function(){
+        const id = el.getAttribute("data-id");
+        const idx = reviewState.queue.findIndex(function(q){ return q.id === id; });
+        if (idx >= 0){
+          reviewState.index = idx;
+          reviewState.revealed = false;
+          reviewState.userInput = "";
+          reviewState.finished = false;
+          renderReview();
+        } else {
+          toast("该条目不在当前复习模式中，请切换模式");
+        }
+      });
+    });
+  }
+
+  function renderDueListHtml(dueAll){
+    if (!dueAll.length){
+      return '<div class="card mt16">' +
+        '<div class="card-title"><span class="dot"></span>今日复习列表</div>' +
+        '<div class="empty" style="padding:22px"><div>今天没有待复习的条目</div></div>' +
+      '</div>';
+    }
+    const curId = (!reviewState.finished && reviewState.queue[reviewState.index])
+      ? reviewState.queue[reviewState.index].id : "";
+    const items = dueAll.map(function(e){
+      return '<div class="due-item' + (e.id === curId ? " current" : "") + '" data-id="' + escAttr(e.id) + '">' +
+        '<span class="tag ' + TYPE_COLOR[e.type] + '">' + esc(e.type) + '</span>' +
+        '<span class="due-content">' + esc(e.content) + '</span>' +
+        (e.meaning ? '<span class="due-meta">· ' + esc(e.meaning) + '</span>' : '') +
+        '<span class="spacer"></span>' +
+        '<span class="tag ' + MASTERY_COLOR[e.mastery] + '">' + esc(e.mastery) + '</span>' +
+        '<span class="due-meta">下次 ' + esc(e.nextReview) + '</span>' +
+      '</div>';
+    }).join("");
+    return '<div class="card mt16">' +
+      '<div class="card-title"><span class="dot"></span>今日复习列表' +
+        '<span class="tag tag-gray" style="margin-left:6px">' + dueAll.length + ' 条</span></div>' +
+      '<div class="page-desc mb12">点击任意条目可跳转到该题</div>' +
+      '<div class="due-list">' + items + '</div>' +
+    '</div>';
+  }
+
+  function answerReview(remembered){
+    const e = reviewState.queue[reviewState.index];
+    if (!e) return;
+    const t = todayStr();
+    if (remembered){
+      reviewState.stats.remembered++;
+      if (e.reviewStage >= 3){
+        e.mastery = "已掌握";
+        e.reviewStage = 3;
+        e.nextReview = addDays(t, 15);
+      } else {
+        e.reviewStage = e.reviewStage + 1;
+        e.mastery = "复习中";
+        e.nextReview = addDays(t, INTERVALS[e.reviewStage] || 15);
+      }
+    } else {
+      reviewState.stats.forgotten++;
+      e.forgottenCount = (e.forgottenCount || 0) + 1;
+      e.reviewStage = 0;
+      e.mastery = "复习中";
+      e.nextReview = addDays(t, 1);
+    }
+    save();
+    reviewState.index++;
+    reviewState.revealed = false;
+    reviewState.userInput = "";
+    if (reviewState.index >= reviewState.queue.length){
+      reviewState.finished = true;
+    }
+    renderReview();
+    renderNav();
+  }
+
+  
+  /* =========================================================
+     视图：从对话导入
+     ========================================================= */
+  const importState = {
+    raw: "",
+    source: "",
+    candidates: [],
+    parsed: false
+  };
+
+  const SAMPLE_DIALOG = [
+    "User: I go to the park yesterday and I very like the weather.",
+    "EnglishMaster: 注意时态，yesterday 要用过去式。",
+    "[语法|时态] I go to the park yesterday. -> I went to the park yesterday. 原因：yesterday 表示过去时间，应用过去式。",
+    "User: Could you open the light? It's dark here.",
+    "EnglishMaster: 开灯更自然的说法是 turn on the light。",
+    "[表达] open the light -> turn on the light 原因：开灯的固定说法是 turn on。",
+    "User: I want to say you something about my job.",
+    "EnglishMaster: 这里应该用 tell，say 后面一般接说的内容。",
+    "[词感|近义词辨析] say / tell / speak / talk",
+    "User: I am interested on music since I was a child.",
+    "EnglishMaster: be interested in 是固定搭配。",
+    "[语法|介词] I am interested on music. -> I am interested in music. 原因：be interested in 是固定搭配，介词用 in。",
+    "User: I think you are really resilient after that failure.",
+    "EnglishMaster: resilient 用得很好，意思是“有韧性的”。",
+    "[生词] resilient /rɪˈzɪliənt/ adj. 有韧性的；例句：She is resilient. / 她很有韧性。"
+  ].join("\n");
+
+  const STOP_WORDS = ("a an the and or but if then so because as of to in on at for with from by about into over after before " +
+    "is am are was were be been being do does did done have has had having will would shall should can could may might must " +
+    "i you he she it we they me him her us them my your his its our their this that these those there here what which who whom " +
+    "when where why how not no yes very really just also too more most some any all each every many much few little " +
+    "one two three first second next last good bad big small new old like want know think make take get go come see look say tell speak talk " +
+    "user englishmaster " +
+    // 常见高频词 / 日常词，避免被当作候选生词
+    "yesterday today tomorrow tonight now soon later always never often sometimes usually again already still yet " +
+    "weather something anything nothing everything someone anyone everyone somebody anybody everybody " +
+    "interested interesting excited exciting bored boring tired tiring worried worrying surprised surprising " +
+    "failure success problem question answer reason result idea opinion feeling feeling " +
+    "people person friend family mother father brother sister child children student teacher " +
+    "school class lesson homework work job office company money time hour minute week month year day " +
+    "morning afternoon evening night weekend holiday vacation " +
+    "happy sad angry afraid sure ready busy free easy hard difficult important different same " +
+    "beautiful nice great wonderful terrible awful better best worse worst " +
+    "because although though however therefore maybe perhaps actually really quite pretty " +
+    "please thanks thank sorry hello hi bye okay ok yeah yes " +
+    "about above across against along among around behind below beside between beyond during except inside outside " +
+    "through toward under until upon within without " +
+    "another other others such own only even ever once twice " +
+    "begin start stop finish end keep leave put set let help try use find give show hear feel seem become " +
+    "believe understand remember forget learn study teach read write listen watch play run walk sit stand " +
+    "live love hate hope wish need prefer decide choose change move turn open close buy sell pay spend " +
+    "bring carry hold catch drop fall grow happen meet pass reach receive send share speak spend " +
+    "english chinese language word sentence grammar mistake error correct wrong right " +
+    "resilient procrastinate ambiguous inevitable reluctant comfortable vegetable").split(/\s+/);
+
+  function parseDialog(text){
+    const lines = text.split(/\r?\n/);
+    const out = [];
+    const seen = {};
+
+    function pushCand(c){
+      const key = (c.type + "|" + c.content).toLowerCase();
+      if (seen[key]) return;
+      seen[key] = true;
+      out.push(c);
+    }
+
+    lines.forEach(function(rawLine){
+      const line = rawLine.trim();
+      if (!line) return;
+
+      // [生词] resilient /rɪˈzɪliənt/ adj. 有韧性的；例句：She is resilient. / 她很有韧性。
+      let m = line.match(/^\[生词\]\s*(.+)$/);
+      if (m){
+        let rest = m[1].trim();
+        let phonetic = "", pos = "", meaning = "", example = "", exampleCn = "";
+        const exIdx = rest.indexOf("例句：");
+        if (exIdx >= 0){
+          const exPart = rest.slice(exIdx + 3).trim();
+          rest = rest.slice(0, exIdx).trim();
+          const slash = exPart.indexOf("/");
+          if (slash >= 0){
+            example = exPart.slice(0, slash).trim();
+            exampleCn = exPart.slice(slash + 1).trim();
+          } else {
+            example = exPart;
+          }
+        }
+        const phMatch = rest.match(/(\/[^\/]+\/)/);
+        if (phMatch){
+          phonetic = phMatch[1];
+          rest = rest.replace(phMatch[1], " ").trim();
+        }
+        const posMatch = rest.match(/^(adj\.|adv\.|n\.|v\.|vt\.|vi\.|prep\.|conj\.|pron\.|phr\.|num\.|art\.)\s*/i);
+        if (posMatch){
+          pos = posMatch[1];
+          rest = rest.slice(posMatch[0].length).trim();
+        }
+        const sp = rest.indexOf(" ");
+        let content = rest, meaningPart = "";
+        if (sp > 0){
+          content = rest.slice(0, sp).trim();
+          meaningPart = rest.slice(sp + 1).trim();
+        }
+        meaning = meaningPart;
+        pushCand({
+          checked: true, type:"生词", content: content, meaning: meaning,
+          phonetic: phonetic, pos: pos, example: example, exampleCn: exampleCn,
+          correction:"", reason:"", category:"其他",
+          tags:["通话中出现"], originalSentence: line
+        });
+        return;
+      }
+
+      // [语法|时态] wrong -> right 原因：...
+      m = line.match(/^\[语法(?:\|([^\]]+))?\]\s*(.+)$/);
+      if (m){
+        const cat = (m[1] || "其他").trim();
+        let rest = m[2].trim();
+        let reason = "";
+        const rIdx = rest.indexOf("原因：");
+        if (rIdx >= 0){
+          reason = rest.slice(rIdx + 3).trim();
+          rest = rest.slice(0, rIdx).trim();
+        }
+        let wrong = rest, right = "";
+        const arrow = rest.indexOf("->");
+        if (arrow >= 0){
+          wrong = rest.slice(0, arrow).trim();
+          right = rest.slice(arrow + 2).trim();
+        }
+        pushCand({
+          checked: true, type:"语法", content: wrong, meaning:"",
+          phonetic:"", pos:"", example:"", exampleCn:"",
+          correction: right, reason: reason,
+          category: CATEGORIES.indexOf(cat) >= 0 ? cat : "其他",
+          tags:["通话中出现"], originalSentence: line
+        });
+        return;
+      }
+
+      // [表达] wrong -> right 原因：...
+      m = line.match(/^\[表达(?:\|([^\]]+))?\]\s*(.+)$/);
+      if (m){
+        const cat = (m[1] || "不地道表达").trim();
+        let rest = m[2].trim();
+        let reason = "";
+        const rIdx = rest.indexOf("原因：");
+        if (rIdx >= 0){
+          reason = rest.slice(rIdx + 3).trim();
+          rest = rest.slice(0, rIdx).trim();
+        }
+        let wrong = rest, right = "";
+        const arrow = rest.indexOf("->");
+        if (arrow >= 0){
+          wrong = rest.slice(0, arrow).trim();
+          right = rest.slice(arrow + 2).trim();
+        }
+        pushCand({
+          checked: true, type:"表达", content: wrong, meaning:"",
+          phonetic:"", pos:"", example:"", exampleCn:"",
+          correction: right, reason: reason,
+          category: CATEGORIES.indexOf(cat) >= 0 ? cat : "不地道表达",
+          tags:["通话中出现"], originalSentence: line
+        });
+        return;
+      }
+
+      // [词感|近义词辨析] say / tell / speak / talk
+      m = line.match(/^\[词感(?:\|([^\]]+))?\]\s*(.+)$/);
+      if (m){
+        const cat = (m[1] || "近义词辨析").trim();
+        const content = m[2].trim();
+        pushCand({
+          checked: true, type:"表达", content: content, meaning:"",
+          phonetic:"", pos:"", example:"", exampleCn:"",
+          correction:"", reason:"近义词辨析：注意宾语和语境。",
+          category: CATEGORIES.indexOf(cat) >= 0 ? cat : "近义词辨析",
+          tags:["通话中出现","容易混淆"], originalSentence: line
+        });
+        return;
+      }
+
+      // 普通英文句子：提取较长、不常见的单词作为候选生词
+      const plain = line.replace(/^(User|EnglishMaster|用户|助手)\s*[:：]\s*/i, "");
+      if (/[\u4e00-\u9fa5]/.test(plain)) return;
+      // 排除已在标注条目中出现过的句子，避免重复提取
+      const plainKey = plain.trim().toLowerCase();
+      if (plainKey && out.some(function(c){
+        return (c.originalSentence || "").toLowerCase().indexOf(plainKey) >= 0;
+      })) return;
+      const words = plain.match(/[A-Za-z][A-Za-z'-]{4,}/g) || [];
+      words.forEach(function(w){
+        const lw = w.toLowerCase();
+        if (STOP_WORDS.indexOf(lw) >= 0) return;
+        if (lw.length < 7) return;
+        // 排除已在标注条目中出现过的单词
+        if (out.some(function(c){
+          return (c.content || "").toLowerCase().split(/[^a-z'-]+/).indexOf(lw) >= 0;
+        })) return;
+        pushCand({
+          checked: false, type:"生词", content: w, meaning:"",
+          phonetic:"", pos:"", example:"", exampleCn:"",
+          correction:"", reason:"", category:"其他",
+          tags:["通话中出现"], originalSentence: line
+        });
+      });
+    });
+
+    return out;
+  }
+
+  function renderImport(){
+    const view = $("#view");
+    view.innerHTML =
+      '<div class="page-head">' +
+        '<div>' +
+          '<h1 class="page-title">从对话导入</h1>' +
+          '<div class="page-desc">粘贴与 EnglishMaster 的对话记录，自动解析出候选条目，确认后保存</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<div class="card-title"><span class="dot"></span>粘贴对话记录</div>' +
+        '<div class="field">' +
+          '<label>对话内容（支持 [生词]、[语法|时态]、[表达]、[词感|近义词辨析] 标注格式）</label>' +
+          '<textarea class="textarea" id="impText" style="min-height:180px" placeholder="把对话记录粘贴到这里…">' + esc(importState.raw) + '</textarea>' +
+        '</div>' +
+        '<div class="row">' +
+          '<div class="field"><label>来源（哪次对话 / 通话）</label>' +
+            '<input class="input" id="impSource" value="' + escAttr(importState.source) + '" placeholder="12月17日 与 EnglishMaster 通话"></div>' +
+          '<div class="field"><label>默认标签（用逗号分隔）</label>' +
+            '<input class="input" id="impTags" value="通话中出现" placeholder="通话中出现，容易混淆"></div>' +
+        '</div>' +
+        '<div class="flex" style="justify-content:flex-end">' +
+          '<button class="btn" id="impSample">填入示例对话</button>' +
+          '<button class="btn" id="impClear">清空</button>' +
+          '<button class="btn btn-primary" id="impParse">解析对话</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div id="impResult"></div>';
+
+    const ta = $("#impText");
+    ta.addEventListener("input", function(){ importState.raw = ta.value; });
+    $("#impSource").addEventListener("input", function(){ importState.source = $("#impSource").value; });
+
+    $("#impSample").addEventListener("click", function(){
+      ta.value = SAMPLE_DIALOG;
+      importState.raw = SAMPLE_DIALOG;
+      if (!$("#impSource").value) $("#impSource").value = "12月17日 与 EnglishMaster 通话";
+      importState.source = $("#impSource").value;
+      toast("已填入示例对话");
+    });
+    $("#impClear").addEventListener("click", function(){
+      ta.value = "";
+      importState.raw = "";
+      importState.candidates = [];
+      importState.parsed = false;
+      renderImportResult();
+    });
+    $("#impParse").addEventListener("click", function(){
+      const text = ta.value.trim();
+      if (!text){
+        toast("请先粘贴对话内容");
+        return;
+      }
+      importState.raw = text;
+      importState.source = $("#impSource").value.trim();
+      const defaultTags = $("#impTags").value.split(/[,，、;；]/).map(s => s.trim()).filter(Boolean);
+      importState.candidates = parseDialog(text);
+      importState.candidates.forEach(function(c){
+        if (defaultTags.length) c.tags = defaultTags.slice();
+      });
+      importState.parsed = true;
+      renderImportResult();
+      toast("解析出 " + importState.candidates.length + " 条候选");
+    });
+
+    renderImportResult();
+  }
+
+  function renderImportResult(){
+    const box = $("#impResult");
+    if (!box) return;
+    if (!importState.parsed){
+      box.innerHTML = "";
+      return;
+    }
+    const list = importState.candidates;
+    if (!list.length){
+      box.innerHTML = '<div class="card"><div class="empty"><div class="big">🔍</div><div>没有解析出候选条目</div>' +
+        '<div class="mt8 muted">请检查标注格式，例如：[生词] resilient /rɪˈzɪliənt/ adj. 有韧性的</div></div></div>';
+      return;
+    }
+
+    const checkedCount = list.filter(c => c.checked).length;
+
+    box.innerHTML =
+      '<div class="card">' +
+        '<div class="card-title"><span class="dot"></span>候选条目' +
+          '<span class="tag tag-gray" style="margin-left:6px">共 ' + list.length + ' 条 · 已选 ' + checkedCount + ' 条</span></div>' +
+        '<div class="page-desc mb12">可勾选、修改各字段，确认后点击“保存选中项”写入笔记本。</div>' +
+        '<div id="candList">' +
+          list.map(function(c, i){
+            const isWord = (c.type === "生词" || c.type === "发音");
+            let fields = '<div class="field"><label>类型</label><select class="select" data-cf="type">' +
+                TYPES.map(t => '<option value="' + escAttr(t) + '"' + (c.type === t ? " selected" : "") + '>' + esc(t) + '</option>').join("") +
+              '</select></div>' +
+              '<div class="field"><label>内容</label><input class="input" data-cf="content" value="' + escAttr(c.content) + '"></div>';
+            if (isWord){
+              fields +=
+                '<div class="field"><label>中文释义</label><input class="input" data-cf="meaning" value="' + escAttr(c.meaning) + '"></div>' +
+                '<div class="field"><label>音标</label><input class="input" data-cf="phonetic" value="' + escAttr(c.phonetic) + '"></div>' +
+                '<div class="field"><label>词性</label><input class="input" data-cf="pos" value="' + escAttr(c.pos) + '"></div>';
+            } else {
+              fields +=
+                '<div class="field"><label>正确说法 / 更自然说法</label><input class="input" data-cf="correction" value="' + escAttr(c.correction) + '"></div>' +
+                '<div class="field"><label>子类</label><select class="select" data-cf="category">' +
+                  CATEGORIES.map(cat => '<option value="' + escAttr(cat) + '"' + (c.category === cat ? " selected" : "") + '>' + esc(cat) + '</option>').join("") +
+                '</select></div>' +
+                '<div class="field"><label>简短原因</label><input class="input" data-cf="reason" value="' + escAttr(c.reason) + '"></div>';
+            }
+            fields += '<div class="field"><label>标签（逗号分隔）</label><input class="input" data-cf="tags" value="' + escAttr((c.tags || []).join("，")) + '"></div>';
+
+            return '<div class="cand' + (c.checked ? " checked" : "") + '" data-idx="' + i + '">' +
+              '<div class="cand-head">' +
+                '<input type="checkbox" data-cf="checked"' + (c.checked ? " checked" : "") + '>' +
+                '<span class="tag ' + TYPE_COLOR[c.type] + '">' + esc(c.type) + '</span>' +
+                '<span class="entry-word" style="font-size:15px">' + esc(c.content) + '</span>' +
+                (c.correction ? '<span class="arrow">→</span><span class="right">' + esc(c.correction) + '</span>' : '') +
+              '</div>' +
+              '<div class="cand-fields">' + fields + '</div>' +
+              (c.originalSentence ? '<div class="cand-sentence"><span class="k">出现原句</span><span class="en">' + esc(c.originalSentence) + '</span></div>' : '') +
+            '</div>';
+          }).join("") +
+        '</div>' +
+        '<div class="flex" style="justify-content:flex-end;margin-top:16px">' +
+          '<button class="btn" id="impSelectAll">全选</button>' +
+          '<button class="btn" id="impSelectNone">全不选</button>' +
+          '<button class="btn btn-primary" id="impSave">保存选中项</button>' +
+        '</div>' +
+      '</div>';
+
+    const candList = $("#candList");
+    $$("[data-cf]", candList).forEach(function(el){
+      const card = el.closest(".cand");
+      const idx = Number(card.getAttribute("data-idx"));
+      const c = importState.candidates[idx];
+      if (!c) return;
+      const field = el.getAttribute("data-cf");
+      const handler = function(){
+        if (field === "checked"){
+          c.checked = el.checked;
+          card.classList.toggle("checked", c.checked);
+        } else if (field === "tags"){
+          c.tags = el.value.split(/[,，、;；]/).map(s => s.trim()).filter(Boolean);
+        } else {
+          c[field] = el.value;
+        }
+      };
+      el.addEventListener("input", handler);
+      el.addEventListener("change", handler);
+    });
+
+    $("#impSelectAll").addEventListener("click", function(){
+      importState.candidates.forEach(c => c.checked = true);
+      renderImportResult();
+    });
+    $("#impSelectNone").addEventListener("click", function(){
+      importState.candidates.forEach(c => c.checked = false);
+      renderImportResult();
+    });
+    $("#impSave").addEventListener("click", function(){
+      const chosen = importState.candidates.filter(c => c.checked && c.content.trim());
+      if (!chosen.length){
+        toast("请至少勾选一条有效条目");
+        return;
+      }
+      const src = importState.source || "对话导入";
+      const existingKeys = {};
+      entries.forEach(function(e){
+        existingKeys[(e.type + "|" + (e.content || "").trim().toLowerCase())] = true;
+      });
+      let savedCount = 0;
+      let skippedCount = 0;
+      chosen.forEach(function(c){
+        const content = c.content.trim();
+        const key = (c.type + "|" + content.toLowerCase());
+        if (existingKeys[key]){
+          skippedCount++;
+          return;
+        }
+        existingKeys[key] = true;
+        const e = normalizeEntry({
+          type: c.type, content: content, meaning: c.meaning,
+          phonetic: c.phonetic, pos: c.pos, example: c.example, exampleCn: c.exampleCn,
+          originalSentence: c.originalSentence, source: src, date: todayStr(),
+          correction: c.correction, reason: c.reason, category: c.category,
+          tags: c.tags, mastery: "新学"
+        });
+        e.id = uid();
+        e.createdAt = Date.now();
+        e.reviewStage = 0;
+        e.nextReview = todayStr();
+        e.forgottenCount = 0;
+        e.isExample = false;
+        entries.unshift(e);
+        savedCount++;
+      });
+      save();
+      importState.candidates = [];
+      importState.parsed = false;
+      importState.raw = "";
+      if (savedCount === 0){
+        toast("所选条目均已存在于笔记本中，未重复保存");
+      } else if (skippedCount > 0){
+        toast("已保存 " + savedCount + " 条，跳过 " + skippedCount + " 条重复项");
+      } else {
+        toast("已保存 " + savedCount + " 条到笔记本");
+      }
+      navigate("notebook");
+    });
+  }
+
+  /* =========================================================
+     视图：学习回顾
+     ========================================================= */
+  const summaryState = { range: "day" };
+
+  function renderSummary(){
+    const view = $("#view");
+    const t = todayStr();
+    const start = summaryState.range === "day" ? t : addDays(t, -6);
+
+    const inRange = entries.filter(e => e.date >= start && e.date <= t);
+    const newWords = inRange.filter(e => e.type === "生词" || e.type === "发音");
+    const newProblems = inRange.filter(e => e.type === "语法" || e.type === "表达");
+
+    // 反复出现的语法错误（按分类统计）
+    const catCount = {};
+    entries.filter(e => e.type === "语法").forEach(function(e){
+      const c = e.category || "其他";
+      catCount[c] = (catCount[c] || 0) + 1;
+    });
+    const catList = Object.keys(catCount).map(k => ({ name:k, count:catCount[k] }))
+      .sort((a, b) => b.count - a.count);
+    const maxCat = catList.length ? catList[0].count : 1;
+
+    // 经常忘记的单词（只统计生词与发音类条目）
+    const forgotList = entries.filter(e => (e.type === "生词" || e.type === "发音") && (e.forgottenCount || 0) > 0)
+      .sort((a, b) => (b.forgottenCount || 0) - (a.forgottenCount || 0))
+      .slice(0, 8);
+    const maxForgot = forgotList.length ? (forgotList[0].forgottenCount || 1) : 1;
+
+    function barRow(label, count, max, cls){
+      const pct = Math.max(6, Math.round(count / max * 100));
+      return '<div class="bar-row">' +
+        '<div class="bar-label" title="' + escAttr(label) + '">' + esc(label) + '</div>' +
+        '<div class="bar-track"><div class="bar-fill ' + (cls || "") + '" style="width:' + pct + '%"></div></div>' +
+        '<div class="bar-num">' + count + '</div>' +
+      '</div>';
+    }
+
+    function miniList(list, emptyText){
+      if (!list.length) return '<div class="empty" style="padding:22px"><div>' + esc(emptyText) + '</div></div>';
+      return list.map(function(e){
+        return '<div class="err-item" style="padding:10px 14px">' +
+          '<div class="err-line">' +
+            '<span class="tag ' + TYPE_COLOR[e.type] + '">' + esc(e.type) + '</span>' +
+            '<span style="font-weight:600">' + esc(e.content) + '</span>' +
+            (e.meaning ? '<span class="muted">· ' + esc(e.meaning) + '</span>' : '') +
+            '<span class="spacer"></span>' +
+            '<span class="muted" style="font-size:12px">' + esc(e.date) + '</span>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    view.innerHTML =
+      '<div class="page-head">' +
+        '<div>' +
+          '<h1 class="page-title">学习回顾</h1>' +
+          '<div class="page-desc">汇总新增内容，发现反复出现的错误与容易忘记的单词</div>' +
+        '</div>' +
+        '<div class="seg">' +
+          '<button class="' + (summaryState.range === "day" ? "active" : "") + '" data-range="day">按日</button>' +
+          '<button class="' + (summaryState.range === "week" ? "active" : "") + '" data-range="week">按周</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="grid grid-4 mb12">' +
+        '<div class="stat"><div class="stat-label">' + (summaryState.range === "day" ? "今日" : "近 7 天") + '新增生词</div>' +
+          '<div class="stat-value blue">' + newWords.length + '</div></div>' +
+        '<div class="stat"><div class="stat-label">' + (summaryState.range === "day" ? "今日" : "近 7 天") + '新增问题</div>' +
+          '<div class="stat-value amber">' + newProblems.length + '</div></div>' +
+        '<div class="stat"><div class="stat-label">累计条目</div><div class="stat-value">' + entries.length + '</div></div>' +
+        '<div class="stat"><div class="stat-label">已掌握</div>' +
+          '<div class="stat-value green">' + entries.filter(e => e.mastery === "已掌握").length + '</div></div>' +
+      '</div>' +
+
+      '<div class="grid grid-2">' +
+        '<div class="card">' +
+          '<div class="card-title"><span class="dot"></span>新增生词（' + (summaryState.range === "day" ? "今日" : "近 7 天") + '）</div>' +
+          miniList(newWords, "这段时间没有新增生词") +
+        '</div>' +
+        '<div class="card">' +
+          '<div class="card-title"><span class="dot" style="background:#d97706"></span>新增问题（' + (summaryState.range === "day" ? "今日" : "近 7 天") + '）</div>' +
+          miniList(newProblems, "这段时间没有新增问题") +
+        '</div>' +
+      '</div>' +
+
+      '<div class="grid grid-2 mt16">' +
+        '<div class="card">' +
+          '<div class="card-title"><span class="dot" style="background:#dc2626"></span>反复出现的语法错误</div>' +
+          (catList.length
+            ? catList.map(c => barRow(c.name, c.count, maxCat, "red")).join("")
+            : '<div class="empty" style="padding:22px"><div>暂无语法错误记录</div></div>') +
+        '</div>' +
+        '<div class="card">' +
+          '<div class="card-title"><span class="dot" style="background:#7c3aed"></span>经常忘记的单词</div>' +
+          (forgotList.length
+            ? forgotList.map(e => barRow(e.content, e.forgottenCount || 0, maxForgot, "amber")).join("")
+            : '<div class="empty" style="padding:22px"><div>暂无忘记记录，继续保持！</div></div>') +
+        '</div>' +
+      '</div>';
+
+    $$(".seg button").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        summaryState.range = btn.getAttribute("data-range");
+        renderSummary();
+      });
+    });
+  }
+
+  /* =========================================================
+     导出
+     ========================================================= */
+  function download(filename, content, mime){
+    const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportTxt(){
+    const list = filteredEntries();
+    if (!list.length){
+      toast("没有可导出的条目");
+      return;
+    }
+    const lines = [];
+    lines.push("英语学习笔记本 导出");
+    lines.push("导出时间：" + todayStr());
+    lines.push("条目数量：" + list.length);
+    lines.push("========================================");
+    list.forEach(function(e, i){
+      lines.push("");
+      lines.push("【" + (i + 1) + "】[" + e.type + "]" + (e.category ? "（" + e.category + "）" : ""));
+      lines.push("内容：" + e.content);
+      if (e.meaning) lines.push("释义：" + e.meaning);
+      if (e.phonetic) lines.push("音标：" + e.phonetic);
+      if (e.pos) lines.push("词性：" + e.pos);
+      if (e.example) lines.push("例句：" + e.example);
+      if (e.exampleCn) lines.push("例句中文：" + e.exampleCn);
+      if (e.correction) lines.push("正确说法：" + e.correction);
+      if (e.reason) lines.push("原因：" + e.reason);
+      if (e.originalSentence) lines.push("出现原句：" + e.originalSentence);
+      if (e.source) lines.push("来源：" + e.source);
+      lines.push("日期：" + e.date);
+      lines.push("掌握程度：" + e.mastery + " · 阶段 " + e.reviewStage + " · 下次复习 " + e.nextReview + " · 忘记 " + e.forgottenCount + " 次");
+      if (e.tags && e.tags.length) lines.push("标签：" + e.tags.join("，"));
+    });
+    download("英语学习笔记本_" + todayStr() + ".txt", lines.join("\r\n"), "text/plain;charset=utf-8");
+    toast("已导出 TXT");
+  }
+
+  function csvCell(v){
+    const s = (v === null || v === undefined) ? "" : String(v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function exportCsv(){
+    const list = filteredEntries();
+    if (!list.length){
+      toast("没有可导出的条目");
+      return;
+    }
+    const headers = ["类型","内容","中文释义","音标","词性","例句","例句中文","正确说法","原因","子类","出现原句","来源","日期","掌握程度","复习阶段","下次复习","忘记次数","标签"];
+    const rows = [headers.map(csvCell).join(",")];
+    list.forEach(function(e){
+      rows.push([
+        e.type, e.content, e.meaning, e.phonetic, e.pos, e.example, e.exampleCn,
+        e.correction, e.reason, e.category, e.originalSentence, e.source, e.date,
+        e.mastery, e.reviewStage, e.nextReview, e.forgottenCount, (e.tags || []).join("；")
+      ].map(csvCell).join(","));
+    });
+    const csv = "\uFEFF" + rows.join("\r\n");
+    download("英语学习笔记本_" + todayStr() + ".csv", csv, "text/csv;charset=utf-8");
+    toast("已导出 CSV");
+  }
+
+  /* =========================================================
+     主渲染与初始化
+     ========================================================= */
+  function rerender(){
+    renderNav();
+    const v = currentView();
+    if (v === "notebook") renderNotebook();
+    else if (v === "add") renderAdd();
+    else if (v === "errors") renderErrors();
+    else if (v === "review") renderReview();
+    else if (v === "import") renderImport();
+    else if (v === "summary") renderSummary();
+  }
+
+  function onRouteChange(){
+    const v = currentView();
+    if (v === "review" && !reviewState.queue.length && !reviewState.finished){
+      startReview(reviewState.mode);
+      return;
+    }
+    rerender();
+  }
+
+  function init(){
+    initData();
+    renderNav();
+
+    window.addEventListener("hashchange", onRouteChange);
+
+    $("#btnReset").addEventListener("click", function(){
+      const btn = $("#btnReset");
+      showInlineConfirm(btn, function(){
+        entries = seedData();
+        save();
+        toast("已重置为示例数据");
+        rerender();
+      });
+    });
+
+    onRouteChange();
+  }
+
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
